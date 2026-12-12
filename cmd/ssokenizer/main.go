@@ -216,10 +216,12 @@ type IdentityProviderConfig struct {
 	// Where to return user after auth dance. Can also be specified globally.
 	ReturnURL string `yaml:"return_url"`
 
-	// oauth authorization endpoint URL. Only needed for "oauth" profile
+	// oauth authorization endpoint URL. Only needed for "oauth" profile, and
+	// optional for "workos"
 	AuthURL string `yaml:"auth_url"`
 
-	// oauth token endpoint URL. Only needed for "oauth" profile
+	// oauth token endpoint URL. Only needed for "oauth" profile, and optional
+	// for "workos"
 	TokenURL string `yaml:"token_url"`
 
 	// Apple MusicKit developer token. Only needed for "musickit" profile
@@ -326,6 +328,25 @@ func (ic *IdentityProviderConfig) oauthProvider(pc ssokenizer.ProviderConfig, c 
 			TokenURL: ic.TokenURL,
 		}
 
+		return &op, nil
+	case "workos":
+		// WorkOS single sign-on. The client secret is a WorkOS API key, sent in
+		// the token request's form. The start URL's organization parameter
+		// picks whose identity provider the user signs in with. auth_url and
+		// token_url can point elsewhere, such as at a proxy that adds the key.
+		op.OAuthConfig.Endpoint = xoauth2.Endpoint{
+			AuthURL:   "https://api.workos.com/sso/authorize",
+			TokenURL:  "https://api.workos.com/sso/token",
+			AuthStyle: xoauth2.AuthStyleInParams,
+		}
+		if ic.AuthURL != "" {
+			op.OAuthConfig.Endpoint.AuthURL = ic.AuthURL
+		}
+		if ic.TokenURL != "" {
+			op.OAuthConfig.Endpoint.TokenURL = ic.TokenURL
+		}
+		op.Tokenizer.RequestValidators = c.tokenizerHostValidator(`api\.workos\.com`)
+		op.ForwardParams = []string{"organization"}
 		return &op, nil
 	case "amazon":
 		op.OAuthConfig.Endpoint = amazon.Endpoint
