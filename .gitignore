@@ -1,4 +1,4 @@
 .envrc
 vendor
-ssokenizer
+/ssokenizer
 .DS_Store
