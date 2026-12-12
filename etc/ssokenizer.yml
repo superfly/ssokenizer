@@ -25,7 +25,7 @@ identity_providers:
       bearer: "$PROXY_AUTH"
 
     # amazon, bitbucket, facebook, github, gitlab, google, heroku, microsoft,
-    # slack, or oauth.
+    # slack, workos, or oauth.
     profile: google
 
     # OAuth Client ID - received from identity provider
