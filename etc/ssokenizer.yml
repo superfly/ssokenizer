@@ -151,6 +151,16 @@ identity_providers:
     scopes:
       - "$GITHUB_AUTH_SCOPES"
 
+  # auth.fly.io's single sign-on through WorkOS. The client secret is a WorkOS
+  # API key.
+  workos_auth:
+    secret_auth:
+      bearer_digest: "$AUTH_DIGEST"
+    profile: workos
+    client_id: "$WORKOS_CLIENT_ID"
+    client_secret: "$WORKOS_CLIENT_SECRET"
+    return_url: "$WORKOS_AUTH_RETURN_URL"
+
   vanta:
     secret_auth:
       bearer: "$PROXY_AUTH"
