@@ -330,10 +330,13 @@ func (ic *IdentityProviderConfig) oauthProvider(pc ssokenizer.ProviderConfig, c 
 
 		return &op, nil
 	case "workos":
-		// WorkOS single sign-on. The client secret is a WorkOS API key, sent in
-		// the token request's form. The start URL's organization parameter
-		// picks whose identity provider the user signs in with. auth_url and
-		// token_url can point elsewhere, such as at a proxy that adds the key.
+		// WorkOS single sign-on. The start URL's organization parameter picks
+		// whose identity provider the user signs in with.
+		//
+		// The client secret is a WorkOS API key, sent in the token request's
+		// form. auth_url and token_url can point elsewhere, such as at a proxy
+		// that holds the key. client_secret is then a placeholder, whose value
+		// the proxy must replace in the form.
 		op.OAuthConfig.Endpoint = xoauth2.Endpoint{
 			AuthURL:   "https://api.workos.com/sso/authorize",
 			TokenURL:  "https://api.workos.com/sso/token",
