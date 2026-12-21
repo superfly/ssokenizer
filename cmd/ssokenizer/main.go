@@ -337,6 +337,9 @@ func (ic *IdentityProviderConfig) oauthProvider(pc ssokenizer.ProviderConfig, c 
 		// form. auth_url and token_url can point elsewhere, such as at a proxy
 		// that holds the key. client_secret is then a placeholder, whose value
 		// the proxy must replace in the form.
+		//
+		// The sealed access token works for api.workos.com only, wherever
+		// token_url points, so the relying party gets the profile from there.
 		op.OAuthConfig.Endpoint = xoauth2.Endpoint{
 			AuthURL:   "https://api.workos.com/sso/authorize",
 			TokenURL:  "https://api.workos.com/sso/token",

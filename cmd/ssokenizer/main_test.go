@@ -34,6 +34,17 @@ identity_providers:
 	return p
 }
 
+// tokenAllowedFor reports whether tokenizer would send p's sealed token to host.
+func tokenAllowedFor(p *oauth2.Provider, host string) bool {
+	r, _ := http.NewRequest(http.MethodGet, "http://"+host+"/sso/profile", nil)
+	for _, v := range p.Tokenizer.RequestValidators {
+		if v.Validate(r) != nil {
+			return false
+		}
+	}
+	return true
+}
+
 func TestWorkOSProfile(t *testing.T) {
 	p := workosProvider(t, "")
 
@@ -45,17 +56,8 @@ func TestWorkOSProfile(t *testing.T) {
 	assert.Equal(t, []string{"organization"}, p.ForwardParams)
 
 	// The sealed access token only works for WorkOS's API.
-	validates := func(host string) bool {
-		r, _ := http.NewRequest(http.MethodGet, "http://"+host+"/sso/profile", nil)
-		for _, v := range p.Tokenizer.RequestValidators {
-			if v.Validate(r) != nil {
-				return false
-			}
-		}
-		return true
-	}
-	assert.True(t, validates("api.workos.com"))
-	assert.False(t, validates("example.com"))
+	assert.True(t, tokenAllowedFor(p, "api.workos.com"))
+	assert.False(t, tokenAllowedFor(p, "example.com"))
 }
 
 func TestWorkOSProfileEndpointsCanBeReplaced(t *testing.T) {
@@ -67,4 +69,8 @@ func TestWorkOSProfileEndpointsCanBeReplaced(t *testing.T) {
 	assert.Equal(t, "https://sso.example/authorize", p.OAuthConfig.Endpoint.AuthURL)
 	assert.Equal(t, "http://workos-proxy.internal/sso/token", p.OAuthConfig.Endpoint.TokenURL)
 	assert.Equal(t, xoauth2.AuthStyleInParams, p.OAuthConfig.Endpoint.AuthStyle)
+
+	// The token still goes to WorkOS itself, never to the replacements.
+	assert.True(t, tokenAllowedFor(p, "api.workos.com"))
+	assert.False(t, tokenAllowedFor(p, "workos-proxy.internal"))
 }
