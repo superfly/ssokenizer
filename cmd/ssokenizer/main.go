@@ -341,8 +341,9 @@ func (ic *IdentityProviderConfig) oauthProvider(pc ssokenizer.ProviderConfig, c 
 		// that holds the key. client_secret is then a placeholder, whose value
 		// the proxy must replace in the form.
 		//
-		// The sealed access token works for api.workos.com only, wherever
-		// token_url points, so the relying party gets the profile from there.
+		// tokenizer sends the sealed access token only to api.workos.com and, as
+		// for every profile, to ssokenizer itself. It never sends it to a
+		// replaced token_url, so the relying party gets the profile from WorkOS.
 		//
 		// Sign-ins that start at the identity provider, such as from an Okta
 		// tile, aren't supported: they skip /start, so the callback refuses them.

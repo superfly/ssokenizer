@@ -55,7 +55,7 @@ func TestWorkOSProfile(t *testing.T) {
 	}, p.OAuthConfig.Endpoint)
 	assert.Equal(t, []string{"organization"}, p.ForwardParams)
 
-	// The sealed access token only works for WorkOS's API.
+	// tokenizer sends the sealed access token to WorkOS's API, not to other hosts.
 	assert.True(t, tokenAllowedFor(p, "api.workos.com"))
 	assert.False(t, tokenAllowedFor(p, "example.com"))
 }
@@ -70,7 +70,7 @@ func TestWorkOSProfileEndpointsCanBeReplaced(t *testing.T) {
 	assert.Equal(t, "http://workos-proxy.internal/sso/token", p.OAuthConfig.Endpoint.TokenURL)
 	assert.Equal(t, xoauth2.AuthStyleInParams, p.OAuthConfig.Endpoint.AuthStyle)
 
-	// The token still goes to WorkOS itself, never to the replacements.
+	// tokenizer still sends the token to WorkOS itself, not to a replacement.
 	assert.True(t, tokenAllowedFor(p, "api.workos.com"))
 	assert.False(t, tokenAllowedFor(p, "workos-proxy.internal"))
 }
