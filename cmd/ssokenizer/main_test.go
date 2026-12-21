@@ -19,17 +19,17 @@ seal_key: key
 http:
   address: ":8080"
 identity_providers:
-  workos:
+  workos_auth:
     profile: workos
     client_id: client_123
     client_secret: sk_test_123
-    return_url: https://auth.example/workos
+    return_url: https://auth.example/workos_auth
     secret_auth:
       bearer: proxy-auth
 `+extra)))
 	assert.NoError(t, c.validate())
 
-	p, ok := c.providers["workos"].(*oauth2.Provider)
+	p, ok := c.providers["workos_auth"].(*oauth2.Provider)
 	assert.True(t, ok)
 	return p
 }
