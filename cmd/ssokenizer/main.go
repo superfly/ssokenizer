@@ -333,6 +333,8 @@ func (ic *IdentityProviderConfig) oauthProvider(pc ssokenizer.ProviderConfig, c 
 		// WorkOS single sign-on. The start URL's organization parameter picks
 		// whose identity provider the user signs in with. The browser can change
 		// it, so the relying party must check the profile's organization_id.
+		// WorkOS's other selectors, connection and provider, aren't forwarded: a
+		// provider sign-in belongs to no organization, so it would prove nothing.
 		//
 		// The client secret is a WorkOS API key, sent in the token request's
 		// form. auth_url and token_url can point elsewhere, such as at a proxy
