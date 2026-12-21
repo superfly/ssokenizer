@@ -343,6 +343,10 @@ func (ic *IdentityProviderConfig) oauthProvider(pc ssokenizer.ProviderConfig, c 
 		//
 		// The sealed access token works for api.workos.com only, wherever
 		// token_url points, so the relying party gets the profile from there.
+		//
+		// Sign-ins that start at the identity provider, such as from an Okta
+		// tile, aren't supported: they skip /start, so the callback refuses them.
+		// WorkOS support can turn them off for a connection.
 		op.OAuthConfig.Endpoint = xoauth2.Endpoint{
 			AuthURL:   "https://api.workos.com/sso/authorize",
 			TokenURL:  "https://api.workos.com/sso/token",
