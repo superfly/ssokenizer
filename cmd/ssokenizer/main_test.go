@@ -55,7 +55,7 @@ func TestWorkOSProfile(t *testing.T) {
 	}, p.OAuthConfig.Endpoint)
 	assert.Equal(t, []string{"organization"}, p.ForwardParams)
 
-	// tokenizer sends the sealed access token to WorkOS's API, not to other hosts.
+	// tokenizer sends the sealed access token to WorkOS's API, not to an unrelated host.
 	assert.True(t, tokenAllowedFor(p, "api.workos.com"))
 	assert.False(t, tokenAllowedFor(p, "example.com"))
 }
