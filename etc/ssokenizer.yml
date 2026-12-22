@@ -25,7 +25,7 @@ identity_providers:
       bearer: "$PROXY_AUTH"
 
     # amazon, bitbucket, facebook, github, gitlab, google, heroku, microsoft,
-    # slack, or oauth.
+    # slack, workos, or oauth.
     profile: google
 
     # OAuth Client ID - received from identity provider
@@ -150,6 +150,16 @@ identity_providers:
     return_url: "$GITHUB_AUTH_RETURN_URL"
     scopes:
       - "$GITHUB_AUTH_SCOPES"
+
+  # auth.fly.io's single sign-on through WorkOS. The client secret is a WorkOS
+  # API key.
+  workos_auth:
+    secret_auth:
+      bearer_digest: "$AUTH_DIGEST"
+    profile: workos
+    client_id: "$WORKOS_CLIENT_ID"
+    client_secret: "$WORKOS_CLIENT_SECRET"
+    return_url: "$WORKOS_AUTH_RETURN_URL"
 
   vanta:
     secret_auth:
