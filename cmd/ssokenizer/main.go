@@ -201,7 +201,7 @@ type HTTPConfig struct {
 }
 
 type IdentityProviderConfig struct {
-	// idb profile name (e.g. google)
+	// idp profile name (e.g. google)
 	Profile string `yaml:"profile"`
 
 	// oauth client ID

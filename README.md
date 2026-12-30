@@ -28,11 +28,11 @@ The user will now perform the OAuth dance with ssokenizer and the identity provi
 - `expires` - The unix epoch time when the access token will expire, if applicable.
 - `state` - The state parameter that you passed to the `/start` URL. It is important for your application to verify that this matches the state value you stored in the user's session or cookie.
 
-If the OAuth dance doesn't finish successfully, an `error` parameter will be added to the configured `return_url` instead of the `sealed` and `expired` parameter. 
+If the OAuth dance doesn't finish successfully, an `error` parameter will be added to the configured `return_url` instead of the `sealed` and `expires` parameters. 
 
 ### Using the sealed token
 
-You are now ready to communicate with the provider API using the sealed token via the tokenizer HTTP proxy. You'll need to send the sealed token in the `Proxy-Tokenizer` header. You'll need to send the configured `proxy_authorization` secret in the `Proxy-Authorization` with the `Bearer` authorization scheme. Remember that requests made via tokenizer must use HTTP instead of HTTPS.
+You are now ready to communicate with the provider API using the sealed token via the tokenizer HTTP proxy. You'll need to send the sealed token in the `Proxy-Tokenizer` header. You'll need to send the configured `secret_auth` secret in the `Proxy-Authorization` header with the `Bearer` authorization scheme. Remember that requests made via tokenizer must use HTTP instead of HTTPS.
 
 The following demonstrates how you might call the Google "userinfo" endpoint using cURL:
 

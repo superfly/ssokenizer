@@ -63,7 +63,7 @@ type TokenizerConfig struct {
 	// SealKey is the key we encrypt tokens to.
 	SealKey string
 
-	// Auth specifies the auth requires to use the sealed token.
+	// Auth specifies the auth required to use the sealed token.
 	Auth tokenizer.AuthConfig
 
 	// RequestValidators specifies validations that tokenizer should run on
