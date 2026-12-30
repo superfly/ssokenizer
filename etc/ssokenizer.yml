@@ -8,10 +8,10 @@ http:
   # Where ssokenizer should listen
   address: ":$PORT"
 
-# Where users will be sent with the sealed token after the authenticating. The
+# Where users will be sent with the sealed token after authenticating. The
 # string `:name` will be replaced with the provider name. The string `:profile`
 # will be replaced with the name of the provider profile. This can also be
-# specified on individual providers bellow.
+# specified on individual providers below.
 #
 # return_url: "https://my.app/sso/:profile/:name/callback"
 

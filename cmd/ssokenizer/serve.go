@@ -33,7 +33,7 @@ func (c *ServeCommand) Run(args []string) error {
 	fs.Usage = func() {
 		fmt.Println(`
 The serve command will run ssokenizer. It will read configuration from the
-ssokenizer.yml file. This file should in /etc/ssokenizer.yml or specified
+ssokenizer.yml file. This file should be in /etc/ssokenizer.yml or specified
 with the -config flag.
 
 Usage:

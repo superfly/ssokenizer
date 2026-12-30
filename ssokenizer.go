@@ -96,7 +96,7 @@ func (s *Server) Start(address string) error {
 }
 
 // Gracefully shut down the server. If the context is cancelled before the
-// shutdown completes, the server will be shutdown immediately.
+// shutdown completes, the server will be shut down immediately.
 func (s *Server) Shutdown(ctx context.Context) error {
 	return s.http.Shutdown(ctx)
 }
